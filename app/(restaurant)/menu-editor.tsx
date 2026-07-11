@@ -301,7 +301,7 @@ export default function MenuEditorScreen() {
                       {item.name}
                     </Text>
                     <Text className="text-lg font-bold text-primary mt-1">
-                      ${item.price.toFixed(2)}
+                      ₹{item.price.toFixed(2)}
                     </Text>
                   </View>
 

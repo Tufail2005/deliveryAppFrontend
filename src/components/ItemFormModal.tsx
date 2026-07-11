@@ -248,7 +248,7 @@ export default function ItemFormModal({
             </View>
             <View className="mb-4">
               <Text className="text-sm font-bold text-text-muted uppercase tracking-wider mb-2">
-                Price ($) *
+                Price (₹) *
               </Text>
               <View className="bg-gray-50 rounded-2xl p-4 border border-gray-100">
                 <TextInput

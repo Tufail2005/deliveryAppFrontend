@@ -10,7 +10,7 @@ export default function LiveOrdersScreen() {
   const router = useRouter();
   const { restaurantId } = useLocalSearchParams<{ restaurantId: string }>();
 
-  const [activeTab, setActiveTab] = useState("PENDING");
+  const [activeTab, setActiveTab] = useState("ACCEPTED");
   const [orders, setOrders] = useState<any[]>([]);
 
   const API_URL = process.env.EXPO_PUBLIC_API_URL;
@@ -58,7 +58,17 @@ export default function LiveOrdersScreen() {
 
   // Fetch orders when the screen loads or when restaurantId changes
   useEffect(() => {
+    // 1. Fetch immediately when the screen opens
     fetchOrders();
+
+    // 2. Set up a background timer to silently fetch fresh data every 10 seconds
+    const intervalId = setInterval(() => {
+      fetchOrders();
+    }, 10000); // 10000 ms = 10 seconds
+
+    // 3. CRITICAL: Clean up the timer when the owner leaves this screen
+    // so it doesn't keep pinging the server in the background and drain battery
+    return () => clearInterval(intervalId);
   }, [restaurantId]);
 
   // Filters orders based on the active tab
@@ -104,7 +114,7 @@ export default function LiveOrdersScreen() {
 
       {/* Top Tabs */}
       <View className="flex-row bg-white px-6 pt-2 border-b border-gray-100">
-        {["PENDING", "PREPARING", "OUT_FOR_DELIVERY"].map((tab) => (
+        {["ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY"].map((tab) => (
           <TouchableOpacity
             key={tab}
             onPress={() => setActiveTab(tab)}
@@ -153,7 +163,7 @@ export default function LiveOrdersScreen() {
                   </Text>
                 </View>
                 <Text className="text-xl font-bold text-primary">
-                  ${order.totalAmount.toFixed(2)}
+                  ₹{order.totalAmount.toFixed(2)}
                 </Text>
               </View>
 
@@ -176,7 +186,7 @@ export default function LiveOrdersScreen() {
               </View>
 
               {/* Action Buttons based on status */}
-              {order.status === "PENDING" && (
+              {order.status === "ACCEPTED" && (
                 <View className="flex-row gap-3">
                   <TouchableOpacity
                     onPress={() => updateOrderStatus(order.id, "CANCELLED")}

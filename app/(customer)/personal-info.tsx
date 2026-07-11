@@ -3,7 +3,16 @@ import axios from "axios";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import * as SecureStore from "expo-secure-store";
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, Alert, Modal, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import {
+  ActivityIndicator,
+  Alert,
+  Modal,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import ProfileHeader from "../../src/components/ProfileHeader";
@@ -79,7 +88,7 @@ export default function PersonalInfoScreen() {
         setName(updatedName);
         setPhone(updatedPhone);
         setModalVisible(false); // Close popup
-        
+
         // 👈 Trigger Alert with a callback that forces the profile page to sync up parameters
         Alert.alert("Success", "Profile details updated successfully!", [
           {
@@ -89,7 +98,7 @@ export default function PersonalInfoScreen() {
                 pathname: "/(customer)/profile", // Adjust this path if your profile dashboard file is named differently
                 params: {
                   updatedName: updatedName,
-                  updatedPhone: updatedPhone
+                  updatedPhone: updatedPhone,
                 },
               });
             },
@@ -122,7 +131,6 @@ export default function PersonalInfoScreen() {
         <UserInfo
           name={name || "Valued Customer"}
           bio={`Account Type: ${params.role || "CUSTOMER"}`}
-          imageUrl="https://i.pravatar.cc/150?img=11"
         />
 
         {/* Read-Only Info Display Card Layout */}
@@ -136,7 +144,9 @@ export default function PersonalInfoScreen() {
               <Text className="text-xs font-bold text-text-muted mb-1 uppercase tracking-[0.18em]">
                 Full Name
               </Text>
-              <Text className="text-base font-bold text-text">{name || "Not provided"}</Text>
+              <Text className="text-base font-bold text-text">
+                {name || "Not provided"}
+              </Text>
             </View>
           </View>
 
@@ -149,7 +159,9 @@ export default function PersonalInfoScreen() {
               <Text className="text-xs font-bold text-text-muted mb-1 uppercase tracking-[0.18em]">
                 Email
               </Text>
-              <Text className="text-base font-bold text-gray-400">Not provided</Text>
+              <Text className="text-base font-bold text-gray-400">
+                Not provided
+              </Text>
             </View>
           </View>
 
@@ -162,7 +174,9 @@ export default function PersonalInfoScreen() {
               <Text className="text-xs font-bold text-text-muted mb-1 uppercase tracking-[0.18em]">
                 Phone Number
               </Text>
-              <Text className="text-base font-bold text-text">{phone || "Not provided"}</Text>
+              <Text className="text-base font-bold text-text">
+                {phone || "Not provided"}
+              </Text>
             </View>
           </View>
         </View>
@@ -179,15 +193,13 @@ export default function PersonalInfoScreen() {
       >
         {/* Dark blurred background overlay zone */}
         <View className="flex-1 justify-end bg-black/40">
-          
           {/* Main Form Sheet Block Container */}
           <View className="bg-white rounded-t-[36px] p-6 shadow-xl space-y-5">
-            
             {/* Header Content Row */}
             <View className="flex-row justify-between items-center mb-2">
               <Text className="text-xl font-bold text-text">Edit Profile</Text>
-              <TouchableOpacity 
-                disabled={submitting} 
+              <TouchableOpacity
+                disabled={submitting}
                 onPress={() => setModalVisible(false)}
                 className="w-8 h-8 rounded-full bg-gray-100 items-center justify-center"
               >
@@ -198,14 +210,18 @@ export default function PersonalInfoScreen() {
             {error && (
               <View className="bg-red-50 border border-red-100 rounded-2xl p-4 flex-row items-center gap-3">
                 <Ionicons name="alert-circle" size={20} color="#EF4444" />
-                <Text className="text-red-700 font-semibold text-sm flex-1">{error}</Text>
+                <Text className="text-red-700 font-semibold text-sm flex-1">
+                  {error}
+                </Text>
               </View>
             )}
 
             {/* Field Inputs Content Zone */}
             <View className="space-y-4">
               <View>
-                <Text className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">Full Name</Text>
+                <Text className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">
+                  Full Name
+                </Text>
                 <TextInput
                   value={editName}
                   onChangeText={setEditName}
@@ -216,7 +232,9 @@ export default function PersonalInfoScreen() {
               </View>
 
               <View>
-                <Text className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">Phone Number</Text>
+                <Text className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">
+                  Phone Number
+                </Text>
                 <TextInput
                   value={editPhone}
                   onChangeText={setEditPhone}
@@ -235,7 +253,9 @@ export default function PersonalInfoScreen() {
                 onPress={() => setModalVisible(false)}
                 className="flex-1 bg-gray-100 p-4 rounded-2xl items-center justify-center"
               >
-                <Text className="text-text-muted font-bold text-base">Cancel</Text>
+                <Text className="text-text-muted font-bold text-base">
+                  Cancel
+                </Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -246,15 +266,15 @@ export default function PersonalInfoScreen() {
                 {submitting ? (
                   <ActivityIndicator size="small" color="#FFFFFF" />
                 ) : (
-                  <Text className="text-white font-bold text-base">Save Changes</Text>
+                  <Text className="text-white font-bold text-base">
+                    Save Changes
+                  </Text>
                 )}
               </TouchableOpacity>
             </View>
-
           </View>
         </View>
       </Modal>
-
     </SafeAreaView>
   );
 }

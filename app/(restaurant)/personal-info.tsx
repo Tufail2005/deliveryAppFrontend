@@ -75,11 +75,7 @@ export default function OwnerPersonalInfoScreen() {
       />
 
       <ScrollView className="pt-4" showsVerticalScrollIndicator={false}>
-        <UserInfo
-          name={user.name || "Owner Name"}
-          bio={roleDisplay}
-          //imageUrl="https://i.pravatar.cc/150?img=11" // Hardcoded placeholder
-        />
+        <UserInfo name={user.name || "Owner Name"} bio={roleDisplay} />
 
         {/* Info Card */}
         <View className="bg-white rounded-3xl mx-4 p-6 mt-4 shadow-sm border border-gray-100">

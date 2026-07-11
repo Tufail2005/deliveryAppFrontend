@@ -79,7 +79,11 @@ export default function ItemDetailModal({
             {/* Image Section */}
             <View className="px-4 mb-4">
               <Image
-                source={{ uri: item.imageUrl || "https://images.pexels.com/photos/6546548/pexels-photo-6546548.jpeg"}}
+                source={{
+                  uri:
+                    item.imageUrl ||
+                    "https://images.pexels.com/photos/6546548/pexels-photo-6546548.jpeg",
+                }}
                 className="w-full h-56 rounded-3xl bg-gray-100"
                 resizeMode="cover"
               />
@@ -166,7 +170,7 @@ export default function ItemDetailModal({
             {/* Add Button */}
             <View className="flex-1 ml-4">
               <PrimaryButton
-                title={`Add item $${(item.price * quantity).toFixed(2)}`}
+                title={`Add item ₹${(item.price * quantity).toFixed(2)}`}
                 onPress={handleAdd}
               />
             </View>

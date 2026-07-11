@@ -194,7 +194,7 @@ export default function RestaurantDashboard() {
           <View className="w-[48%] bg-white rounded-3xl p-5 shadow-sm border border-gray-100 justify-between">
             <View>
               <Text className="text-3xl font-bold text-text mb-1">
-                ${stats.revenue.toFixed(2)}
+                ₹{stats.revenue.toFixed(2)}
               </Text>
               <Text className="text-sm text-text-muted">Today's Revenue</Text>
             </View>
@@ -272,7 +272,7 @@ export default function RestaurantDashboard() {
                       #{order.id.split("-")[0].toUpperCase()}
                     </Text>
                     <Text className="text-lg font-bold text-primary">
-                      ${order.totalAmount.toFixed(2)}
+                      ₹{order.totalAmount.toFixed(2)}
                     </Text>
                   </View>
 
