@@ -1,10 +1,10 @@
 import axios from "axios"; // 👈 Imported Axios
 import { useRouter } from "expo-router";
-import * as SecureStore from "expo-secure-store";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import PrimaryButton from "../src/components/PrimaryButton";
+import { clearAuthToken, getAuthToken } from "../src/lib/adminApi";
 
 const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
@@ -15,7 +15,7 @@ export default function LandingScreen() {
   useEffect(() => {
     const checkUserSession = async () => {
       try {
-        const token = await SecureStore.getItemAsync("auth_token");
+        const token = await getAuthToken();
 
         if (token && API_URL) {
           // 🚀 1. Token exists! Ping your backend to verify who this profile belongs to
@@ -26,7 +26,10 @@ export default function LandingScreen() {
           const userRole = response.data?.role;
 
           // 🚀 2. Enforce strict database role-based routing layout targets
-          if (userRole === "RESTAURANT_OWNER") {
+          if (userRole === "SUPER_ADMIN") {
+            router.replace("/(admin)/dashboard" as any);
+            return;
+          } else if (userRole === "RESTAURANT_OWNER") {
             router.replace("/(restaurant)/select-restaurant"); // Pushes owner straight to their dynamic dashboard
             return;
           } else {
@@ -41,7 +44,7 @@ export default function LandingScreen() {
         );
 
         // Safe Fallback: If token is expired or unauthorized, clean it up to prevent loops
-        await SecureStore.deleteItemAsync("auth_token");
+        await clearAuthToken();
       } finally {
         setIsCheckingSession(false);
       }
