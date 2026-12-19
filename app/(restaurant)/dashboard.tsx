@@ -229,14 +229,26 @@ export default function RestaurantDashboard() {
             </Text>
           </TouchableOpacity>
 
-          <View className="w-[48%] bg-white rounded-3xl p-5 shadow-sm border border-gray-100 justify-between">
+          <TouchableOpacity
+            onPress={() =>
+              router.push({
+                pathname: "/(restaurant)/analytics",
+                params: { restaurantId, restaurantName: restaurant?.name },
+              })
+            }
+            activeOpacity={0.7}
+            className="w-[48%] bg-white rounded-3xl p-5 shadow-sm border border-gray-100 justify-between"
+          >
             <View>
               <Text className="text-3xl font-bold text-text mb-1">
                 ₹{stats.revenue.toFixed(2)}
               </Text>
               <Text className="text-sm text-text-muted">Today&apos;s Revenue</Text>
             </View>
-          </View>
+            <Text className="text-xs font-bold text-primary mt-3">
+              Analytics &rarr;
+            </Text>
+          </TouchableOpacity>
         </View>
 
         <Text className="text-xl font-bold text-text mb-4">Manage</Text>
@@ -251,6 +263,21 @@ export default function RestaurantDashboard() {
             }
           >
             <Text className="text-base font-bold text-text">Live Orders</Text>
+            <Ionicons name="chevron-forward" size={20} color="#9ca3af" />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            className="flex-row items-center justify-between p-4 border-b border-gray-50"
+            onPress={() =>
+              router.push({
+                pathname: "/(restaurant)/analytics",
+                params: { restaurantId, restaurantName: restaurant?.name },
+              })
+            }
+          >
+            <Text className="text-base font-bold text-text">
+              Sales Analytics
+            </Text>
             <Ionicons name="chevron-forward" size={20} color="#9ca3af" />
           </TouchableOpacity>
 
