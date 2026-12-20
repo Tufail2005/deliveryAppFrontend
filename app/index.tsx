@@ -5,6 +5,9 @@ import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import PrimaryButton from "../src/components/PrimaryButton";
+import { clearAuthToken, getAuthToken } from "../src/lib/adminApi";
+
+const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
 const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
@@ -70,6 +73,9 @@ export default function LandingScreen() {
     return (
       <View className="flex-1 bg-bg items-center justify-center">
         <ActivityIndicator size="large" color="#FF863B" />
+        <Text className="text-xs text-text-muted mt-3 font-medium">
+          Securing session connection...
+        </Text>
       </View>
     );
   }
@@ -95,7 +101,9 @@ export default function LandingScreen() {
             onPress={() => router.push("/(customer)/menu")}
             className="h-14 rounded-3xl items-center justify-center bg-gray-100 mt-4"
           >
-            <Text className="text-base font-bold text-text">Continue as guest</Text>
+            <Text className="text-base font-bold text-text">
+              Continue as guest
+            </Text>
           </TouchableOpacity>
         </View>
       </View>

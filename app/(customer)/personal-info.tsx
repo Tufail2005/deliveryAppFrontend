@@ -235,7 +235,9 @@ export default function PersonalInfoScreen() {
                 onPress={() => setModalVisible(false)}
                 className="flex-1 bg-gray-100 p-4 rounded-2xl items-center justify-center"
               >
-                <Text className="text-text-muted font-bold text-base">Cancel</Text>
+                <Text className="text-text-muted font-bold text-base">
+                  Cancel
+                </Text>
               </TouchableOpacity>
 
               <TouchableOpacity

@@ -5,6 +5,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Alert, Text, TextInput, TouchableOpacity, View } from "react-native";
 import AuthLayout from "../../src/components/AuthLayout";
 import PrimaryButton from "../../src/components/PrimaryButton";
+import { setAuthToken } from "../../src/lib/adminApi";
 
 export default function VerifyScreen() {
   const { phoneNumber } = useLocalSearchParams<{ phoneNumber?: string | string[] }>();
@@ -82,10 +83,12 @@ export default function VerifyScreen() {
       const { token, user, isNewUser } = response.data;
 
       if (token) {
-        await SecureStore.setItemAsync("auth_token", token);
+        await setAuthToken(token);
       }
 
-      if (user.role === "RESTAURANT_OWNER" || user.role === "SUPER_ADMIN") {
+      if (user.role === "SUPER_ADMIN") {
+        router.replace("/(admin)/dashboard" as any);
+      } else if (user.role === "RESTAURANT_OWNER") {
         router.replace("/(restaurant)/select-restaurant");
       } else {
         if (isNewUser || !user.isProfileComplete) {
