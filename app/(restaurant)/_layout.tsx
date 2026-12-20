@@ -6,6 +6,7 @@ export default function RestaurantLayout() {
       <Stack.Screen name="dashboard" />
       <Stack.Screen name="live-orders" />
       <Stack.Screen name="menu-editor" />
+      <Stack.Screen name="analytics" />
     </Stack>
   );
 }

@@ -1,10 +1,13 @@
-import axios from "axios"; // 👈 Imported Axios
+import axios from "axios";
 import { useRouter } from "expo-router";
+import * as SecureStore from "expo-secure-store";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import PrimaryButton from "../src/components/PrimaryButton";
 import { clearAuthToken, getAuthToken } from "../src/lib/adminApi";
+
+const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
 const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
@@ -15,43 +18,56 @@ export default function LandingScreen() {
   useEffect(() => {
     const checkUserSession = async () => {
       try {
-        const token = await getAuthToken();
+        const token = await SecureStore.getItemAsync("auth_token");
 
-        if (token && API_URL) {
-          // 🚀 1. Token exists! Ping your backend to verify who this profile belongs to
-          const response = await axios.get(`${API_URL}/user/me`, {
-            headers: { Authorization: `Bearer ${token}` },
-          });
-
-          const userRole = response.data?.role;
-
-          // 🚀 2. Enforce strict database role-based routing layout targets
-          if (userRole === "SUPER_ADMIN") {
-            router.replace("/(admin)/dashboard" as any);
-            return;
-          } else if (userRole === "RESTAURANT_OWNER") {
-            router.replace("/(restaurant)/select-restaurant"); // Pushes owner straight to their dynamic dashboard
-            return;
-          } else {
-            router.replace("/(customer)/menu"); // Normal user path
-            return;
-          }
+        if (!token) {
+          return;
         }
-      } catch (error: any) {
-        console.error(
-          "Session verification failed:",
-          error?.response?.data || error.message
-        );
 
-        // Safe Fallback: If token is expired or unauthorized, clean it up to prevent loops
-        await clearAuthToken();
+        if (!API_URL) {
+          router.replace("/(customer)/menu");
+          return;
+        }
+
+        const response = await axios.get<{
+          id: string;
+          role: string;
+          isProfileComplete: boolean;
+        }>(`${API_URL}/user/me`, {
+          headers: { Authorization: `Bearer ${token}` },
+          timeout: 5000,
+        });
+
+        const user = response.data;
+        if (user.role === "RESTAURANT_OWNER" || user.role === "SUPER_ADMIN") {
+          router.replace("/(restaurant)/select-restaurant");
+          return;
+        }
+
+        if (!user.isProfileComplete) {
+          router.replace({
+            pathname: "/(auth)/onboarding",
+            params: { token },
+          });
+          return;
+        }
+
+        router.replace("/(customer)/menu");
+        return;
+      } catch (error: any) {
+        const status = error?.response?.status;
+        if (status === 401 || status === 404) {
+          await SecureStore.deleteItemAsync("auth_token");
+        } else {
+          console.error("Error validating device session:", error);
+        }
       } finally {
         setIsCheckingSession(false);
       }
     };
 
     checkUserSession();
-  }, []);
+  }, [router]);
 
   if (isCheckingSession) {
     return (
@@ -65,8 +81,8 @@ export default function LandingScreen() {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-bg">
-      <View className="flex-1 px-6 py-8 justify-between">
+    <SafeAreaView style={{ flex: 1 }} className="flex-1 bg-bg">
+      <View style={{ flex: 1 }} className="flex-1 px-6 py-8 justify-between">
         <View className="mt-10">
           <Text className="text-4xl font-extrabold text-text mb-4">
             Discover great food near you.
